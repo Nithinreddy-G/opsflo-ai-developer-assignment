@@ -1,0 +1,20 @@
+[
+  {
+    "complaint": "The conveyor belt is making unusual noise.",
+    "category": "Mechanical",
+    "priority": "Medium",
+    "created_at": "2026-12-24T09:31:00+00:00"
+  },
+  {
+    "complaint": "The temperature sensor is not responding.",
+    "category": "Sensor",
+    "priority": "Medium",
+    "created_at": "2026-12-24T09:32:00+00:00"
+  },
+  {
+    "complaint": "Something is wrong.",
+    "category": "Unknown",
+    "priority": "Low",
+    "created_at": "2026-12-24T09:33:00+00:00"
+  }
+]
