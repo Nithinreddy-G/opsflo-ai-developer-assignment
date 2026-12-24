@@ -6,6 +6,14 @@ implementation work is focused on:
 - **Task 1:** Intelligent Maintenance Agent
 - **Task 4:** Retrieval-Based AI Assistant (RAG)
 
+## Live demo
+
+[Open the Vercel demo](https://opsflo-ai-developer-assignment.vercel.app).
+The application uses Ollama, SQLite, and ChromaDB on the self-hosted Windows
+backend, so that PC and its tunnel must remain online. The current Cloudflare
+Quick Tunnel URL is temporary; if it changes, update the Vercel production
+`OPSFLO_BACKEND_URL` and redeploy.
+
 ## Phase status
 
 - [x] Phase 1: project structure and foundation
@@ -25,6 +33,9 @@ task-4-rag-assistant/
 documentation/
 sample_inputs/
 sample_outputs/
+deployment/
+  vercel-app/
+tests/
 ```
 
 ## Prerequisites
@@ -93,4 +104,12 @@ python -m pytest task-4-rag-assistant/tests -v
 - [Trade-offs](documentation/tradeoffs.md)
 - [Production improvements](documentation/production_improvements.md)
 - [Architecture](documentation/architecture.md)
+- [Vercel deployment guide](deployment/README.md)
+
+## Vercel web demo
+
+The Vercel site is a web interface and secure API proxy. Ollama, SQLite, and
+ChromaDB remain on your Windows PC; the PC, local services, and tunnel must stay
+running for live AI requests. See the [deployment guide](deployment/README.md)
+for setup and limitations.
 

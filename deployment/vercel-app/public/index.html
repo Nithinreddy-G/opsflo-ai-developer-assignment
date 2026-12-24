@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b2d">
+    <title>OpsFlo | Local Maintenance AI</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #142238;
+        --muted: #63738a;
+        --line: #dce4ee;
+        --panel: #fff;
+        --canvas: #f3f6fa;
+        --accent: #176b59;
+        --accent-dark: #105243;
+        --soft: #e8f4ef;
+        --warning: #fff5dc;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--canvas); color: var(--ink); }
+      header { background: #101b2d; color: white; padding: 26px max(24px, calc((100% - 1060px) / 2)); }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #a7e3ca; color: #102b25; font-weight: 800; }
+      h1 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+      .subtitle { margin: 4px 0 0; color: #b9c6d8; font-size: 13px; }
+      main { width: min(1060px, calc(100% - 32px)); margin: 34px auto 60px; }
+      .intro { margin-bottom: 22px; }
+      .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 750; }
+      h2 { margin: 7px 0; font-size: clamp(25px, 4vw, 34px); letter-spacing: -.04em; }
+      .intro p, .hint { color: var(--muted); line-height: 1.55; }
+      .status { display: flex; align-items: center; gap: 9px; margin-top: 14px; color: var(--muted); font-size: 13px; }
+      .dot { width: 9px; height: 9px; border-radius: 50%; background: #9aa7b6; }
+      .dot.ready { background: #19986f; box-shadow: 0 0 0 4px #dff2e9; }
+      .dot.offline { background: #c77a18; box-shadow: 0 0 0 4px #fff0cf; }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: 0 8px 25px #182b4210; }
+      .card h3 { margin: 0; font-size: 18px; }
+      .card > p { margin: 7px 0 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+      label { display: block; margin: 0 0 7px; font-size: 12px; font-weight: 700; }
+      textarea { display: block; width: 100%; min-height: 112px; resize: vertical; border: 1px solid #cbd6e2; border-radius: 10px; padding: 12px; color: var(--ink); background: #fbfcfe; font: inherit; font-size: 14px; line-height: 1.5; }
+      textarea:focus { outline: 3px solid #ccecdf; border-color: var(--accent); }
+      button { margin-top: 12px; border: 0; border-radius: 9px; padding: 11px 16px; background: var(--accent); color: white; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+      button:hover { background: var(--accent-dark); }
+      button:disabled { cursor: wait; opacity: .6; }
+      .result { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 15px; }
+      .result[hidden] { display: none; }
+      .result h4 { margin: 0 0 8px; font-size: 13px; }
+      .answer { margin: 0; line-height: 1.55; font-size: 14px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+      .chip { border-radius: 999px; background: var(--soft); color: #155d4b; padding: 5px 9px; font-size: 11px; font-weight: 750; }
+      .chip.priority-high { background: #ffebe7; color: #9c3325; }
+      .chip.priority-medium { background: #fff3d6; color: #80520b; }
+      .chunk { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; padding: 9px 11px; }
+      .chunk summary { color: #31516b; cursor: pointer; font-size: 12px; font-weight: 700; }
+      .chunk p { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; white-space: pre-wrap; }
+      pre { overflow: auto; max-height: 270px; margin: 10px 0 0; padding: 12px; border-radius: 9px; background: #f1f4f8; font-size: 11px; line-height: 1.5; }
+      .error { color: #a33c2f; background: #fff1ee; border-radius: 8px; padding: 10px; font-size: 13px; }
+      .safety { margin-top: 18px; padding: 13px 16px; border: 1px solid #f0dca8; border-radius: 12px; background: var(--warning); color: #665126; font-size: 12px; line-height: 1.5; }
+      footer { margin-top: 23px; color: var(--muted); font-size: 11px; text-align: center; }
+      @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .card { padding: 18px; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">O</div>
+        <div>
+          <h1>OpsFlo Maintenance AI</h1>
+          <p class="subtitle">Local Ollama inference · Task 1 + Task 4</p>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="eyebrow">Industrial operations</div>
+        <h2>Maintenance intelligence, grounded in your knowledge base.</h2>
+        <p>Classify an equipment complaint or ask a maintenance question. Inference and persistent records run on the connected self-hosted Windows backend.</p>
+        <div class="status" role="status" aria-live="polite">
+          <span id="status-dot" class="dot"></span>
+          <span id="status-text">Checking self-hosted backend…</span>
+        </div>
+      </section>
+      <div class="grid">
+        <section class="card" aria-labelledby="task1-title">
+          <h3 id="task1-title">Task 1 · Complaint classifier</h3>
+          <p>Returns one supported equipment category, a priority, and structured JSON. Successful classifications are saved to SQLite.</p>
+          <form id="classify-form">
+            <label for="complaint">Maintenance complaint</label>
+            <textarea id="complaint" minlength="3" maxlength="2000" required placeholder="Example: The industrial motor is overheating and producing a burning smell."></textarea>
+            <button type="submit">Classify complaint</button>
+          </form>
+          <div id="classify-result" class="result" hidden aria-live="polite"></div>
+        </section>
+        <section class="card" aria-labelledby="task4-title">
+          <h3 id="task4-title">Task 4 · Knowledge assistant</h3>
+          <p>Retrieves relevant maintenance document chunks and answers from that context. Unsupported questions receive a clear fallback.</p>
+          <form id="ask-form">
+            <label for="question">Maintenance question</label>
+            <textarea id="question" maxlength="2000" required placeholder="Example: What should I check if my conveyor belt is vibrating?"></textarea>
+            <button type="submit">Ask the assistant</button>
+          </form>
+          <div id="ask-result" class="result" hidden aria-live="polite"></div>
+        </section>
+      </div>
+      <p class="safety"><strong>Safety note:</strong> This demonstration is not a substitute for site procedures, manufacturer instructions, or qualified human review. Follow lockout/tagout and escalation procedures for hazardous equipment.</p>
+      <footer>Ollama, SQLite, and ChromaDB run on the self-hosted backend. The PC and secure tunnel must remain online for requests.</footer>
+    </main>
+    <script>
+      const statusDot = document.getElementById("status-dot");
+      const statusText = document.getElementById("status-text");
+
+      function errorMessage(data, fallback) {
+        return data && (data.detail || data.error) ? (data.detail || data.error) : fallback;
+      }
+
+      async function sendRequest(path, payload) {
+        const response = await fetch(path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(errorMessage(data, "Request failed."));
+        return data;
+      }
+
+      function showError(element, message) {
+        element.hidden = false;
+        element.replaceChildren();
+        const error = document.createElement("p");
+        error.className = "error";
+        error.textContent = message;
+        element.append(error);
+      }
+
+      function addJson(element, data) {
+        const heading = document.createElement("h4");
+        heading.textContent = "Structured response";
+        const pre = document.createElement("pre");
+        pre.textContent = JSON.stringify(data, null, 2);
+        element.append(heading, pre);
+      }
+
+      function addChunk(element, chunk, index) {
+        const details = document.createElement("details");
+        details.className = "chunk";
+        const summary = document.createElement("summary");
+        summary.textContent = `${chunk.source} · retrieved chunk ${index + 1} · distance ${Number(chunk.distance).toFixed(3)}`;
+        const text = document.createElement("p");
+        text.textContent = chunk.text;
+        details.append(summary, text);
+        element.append(details);
+      }
+
+      document.getElementById("classify-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const button = form.querySelector("button");
+        const result = document.getElementById("classify-result");
+        result.hidden = false;
+        result.textContent = "Classifying and saving…";
+        button.disabled = true;
+        try {
+          const data = await sendRequest("/api/task1/classify", {
+            complaint: document.getElementById("complaint").value
+          });
+          result.replaceChildren();
+          const heading = document.createElement("h4");
+          heading.textContent = `Saved record #${data.id}`;
+          const chips = document.createElement("div");
+          chips.className = "chips";
+          const category = document.createElement("span");
+          category.className = "chip";
+          category.textContent = data.category;
+          const priority = document.createElement("span");
+          priority.className = `chip priority-${String(data.priority).toLowerCase()}`;
+          priority.textContent = `${data.priority} priority`;
+          chips.append(category, priority);
+          result.append(heading, chips);
+          addJson(result, data);
+        } catch (error) {
+          showError(result, error.message);
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      document.getElementById("ask-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const button = form.querySelector("button");
+        const result = document.getElementById("ask-result");
+        result.hidden = false;
+        result.textContent = "Retrieving documents and generating an answer…";
+        button.disabled = true;
+        try {
+          const data = await sendRequest("/api/task4/ask", {
+            question: document.getElementById("question").value
+          });
+          result.replaceChildren();
+          const heading = document.createElement("h4");
+          heading.textContent = data.supported ? "Answer · supported by retrieved context" : "Not supported by the knowledge base";
+          const answer = document.createElement("p");
+          answer.className = "answer";
+          answer.textContent = data.answer;
+          result.append(heading, answer);
+          if (data.retrieved_chunks && data.retrieved_chunks.length) {
+            const chunksTitle = document.createElement("h4");
+            chunksTitle.textContent = "Retrieved chunks";
+            result.append(chunksTitle);
+            data.retrieved_chunks.forEach((chunk, index) => addChunk(result, chunk, index));
+          }
+          addJson(result, data);
+        } catch (error) {
+          showError(result, error.message);
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      fetch("/api/health")
+        .then(async (response) => {
+          const data = await response.json();
+          if (!response.ok) throw new Error(errorMessage(data, "Backend is offline."));
+          statusDot.classList.add("ready");
+          statusText.textContent = `Backend online · ${data.task1} · ${data.task4}`;
+        })
+        .catch(() => {
+          statusDot.classList.add("offline");
+          statusText.textContent = "Self-hosted backend is offline or not configured.";
+        });
+    </script>
+  </body>
+</html>
