@@ -81,9 +81,14 @@ async def forward_to_backend(path: str, payload: dict | None = None) -> JSONResp
     try:
         content = response.json()
     except ValueError as exc:
+        content_type = response.headers.get("content-type", "unknown")
         raise HTTPException(
             status_code=502,
-            detail="The self-hosted backend returned an invalid response.",
+            detail=(
+                "The self-hosted backend returned a non-JSON response "
+                f"(HTTP {response.status_code}, content-type {content_type}). "
+                "Check the local gateway and tunnel."
+            ),
         ) from exc
     return JSONResponse(status_code=response.status_code, content=content)
 

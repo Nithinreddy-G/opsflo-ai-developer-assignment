@@ -29,6 +29,37 @@ def test_api_reports_missing_backend_configuration(monkeypatch):
     assert "backend is not configured" in response.json()["detail"]
 
 
+def test_non_json_backend_response_reports_status_and_content_type(monkeypatch):
+    monkeypatch.setenv("OPSFLO_BACKEND_URL", "https://backend.example")
+    monkeypatch.setenv("OPSFLO_API_TOKEN", "test-token")
+
+    class FakeResponse:
+        status_code = 502
+        headers = {"content-type": "text/html"}
+
+        @staticmethod
+        def json():
+            raise ValueError("not JSON")
+
+    class FakeAsyncClient:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return None
+
+        async def request(self, *args, **kwargs):
+            return FakeResponse()
+
+    monkeypatch.setattr(app.httpx, "AsyncClient", lambda **kwargs: FakeAsyncClient())
+
+    response = TestClient(app.app).get("/api/health")
+
+    assert response.status_code == 502
+    assert "HTTP 502" in response.json()["detail"]
+    assert "content-type text/html" in response.json()["detail"]
+
+
 def test_task_routes_forward_validated_payloads(monkeypatch):
     calls = []
 

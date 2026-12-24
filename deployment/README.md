@@ -61,11 +61,12 @@ persists its Chroma collection locally.
 In a separate PowerShell window, start a temporary tunnel:
 
 ```powershell
-cloudflared tunnel --url http://127.0.0.1:8110
+cloudflared tunnel --protocol http2 --url http://127.0.0.1:8110
 ```
 
 Keep this command running. Copy the `https://...trycloudflare.com` URL printed
-by Cloudflare; it is the backend URL for the next step.
+by Cloudflare; it is the backend URL for the next step. HTTP/2 avoids relying
+on QUIC/UDP connectivity.
 
 ## Configure and deploy the Vercel web app
 
@@ -103,6 +104,25 @@ To stop the local services, run from the repository root:
 ```powershell
 .\deployment\stop-local-backend.ps1
 ```
+
+## Troubleshooting both task routes
+
+Task 1 and Task 4 share the Vercel proxy and local gateway. If both fail, first
+open `https://<project>.vercel.app/api/health`. The gateway must be reachable
+on `127.0.0.1:8110`, with the workers on ports `8111` and `8112`. Start the
+services from the repository root with:
+
+```powershell
+.\deployment\start-local-backend.ps1
+```
+
+Keep both the backend services and the tunnel running. If a Quick Tunnel is
+restarted, Cloudflare issues a different URL: update the Vercel Production
+`OPSFLO_BACKEND_URL` to that HTTPS URL and redeploy with `vercel --prod`.
+Never set the deployed backend URL to `localhost`; that would refer to Vercel,
+not your PC. Non-JSON upstream errors report the upstream HTTP status and
+content type to help distinguish gateway/tunnel failures from application
+responses.
 
 ## Security and operational limits
 
