@@ -63,7 +63,7 @@ Environment files are ignored by Git.
 ## Run Task 1
 
 ```powershell
-python task-1-maintenance-agent/main.py
+python task-1-maintenance-agent\main.py
 ```
 
 See [Task 1 documentation](task-1-maintenance-agent/README.md) for testing and
@@ -72,7 +72,7 @@ usage details.
 ## Run Task 4
 
 ```powershell
-python task-4-rag-assistant/main.py
+python task-4-rag-assistant\main.py
 ```
 
 Task 4 uses `llama3.2:3b` for grounded responses and `nomic-embed-text` for

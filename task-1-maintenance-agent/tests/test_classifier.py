@@ -89,6 +89,16 @@ def test_classifier_rejects_blank_complaint(complaint):
         classifier.classify(complaint)
 
 
+def test_classifier_rejects_short_complaint_without_calling_llm():
+    client = FakeClient('{"category":"Unknown","priority":"Low"}')
+    classifier = MaintenanceClassifier(client=client)
+
+    with pytest.raises(ValueError, match="at least 3 characters"):
+        classifier.classify("  x  ")
+
+    assert client.calls == []
+
+
 def test_ollama_connection_failure_is_clear():
     classifier = MaintenanceClassifier(
         base_url="http://localhost:11434",

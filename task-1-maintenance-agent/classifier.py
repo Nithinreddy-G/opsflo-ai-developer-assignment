@@ -30,9 +30,14 @@ class MaintenanceClassifier:
         self.client = client if client is not None else ollama.Client(host=self.base_url)
 
     def classify(self, complaint: str) -> ComplaintResult:
-        if not isinstance(complaint, str) or not complaint.strip():
+        if not isinstance(complaint, str):
             raise ValueError("Complaint must be a non-empty string")
-        if len(complaint.strip()) > 2000:
+        cleaned_complaint = complaint.strip()
+        if not cleaned_complaint:
+            raise ValueError("Complaint must be a non-empty string")
+        if len(cleaned_complaint) < 3:
+            raise ValueError("Complaint must contain at least 3 characters")
+        if len(cleaned_complaint) > 2000:
             raise ValueError("Complaint must not exceed 2000 characters")
 
         try:
@@ -42,7 +47,10 @@ class MaintenanceClassifier:
                 options={"temperature": 0},
                 messages=[
                     {"role": "system", "content": CLASSIFICATION_SYSTEM_PROMPT},
-                    {"role": "user", "content": build_classification_prompt(complaint.strip())},
+                    {
+                        "role": "user",
+                        "content": build_classification_prompt(cleaned_complaint),
+                    },
                 ],
             )
             content = response.message.content
@@ -50,7 +58,7 @@ class MaintenanceClassifier:
                 raise LLMClassificationError("The LLM returned an empty response")
             decision = ClassificationDecision.model_validate(json.loads(content))
             return ComplaintResult(
-                complaint=complaint,
+                complaint=cleaned_complaint,
                 category=decision.category,
                 priority=decision.priority,
             )

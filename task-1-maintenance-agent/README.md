@@ -86,7 +86,7 @@ Defaults work without an environment file. To configure the model or local
 server, copy the template:
 
 ```powershell
-Copy-Item .env.example .env
+Copy-Item task-1-maintenance-agent\.env.example task-1-maintenance-agent\.env
 ```
 
 Template values:
@@ -127,7 +127,7 @@ python task-1-maintenance-agent\main.py
 
 Choose 1 to enter a complaint, 2 to view saved records, or 3 to exit. Each
 successful classification is displayed as JSON and stored in
-`database/maintenance.db`.
+`task-1-maintenance-agent/database/maintenance.db`.
 
 Example complaints:
 

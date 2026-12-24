@@ -5,8 +5,8 @@
 - Every complaint is assigned exactly one of: Electrical, Mechanical, Sensor, or Unknown.
 - Every complaint is assigned exactly one priority: Low, Medium, or High.
 - SQLite is sufficient for the assignment demonstration.
-- A rule-based classifier may provide a dependency-free baseline, while an optional
-  LLM-backed classifier may improve natural-language coverage.
+- Ollama with `llama3.2:3b` performs classification; Pydantic validates its
+  structured output, with no keyword-only or rule-based fallback.
 
 ## Task 4
 

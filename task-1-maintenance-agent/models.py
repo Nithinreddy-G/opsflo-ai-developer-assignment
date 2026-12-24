@@ -37,6 +37,8 @@ class ComplaintResult(BaseModel):
         cleaned = value.strip()
         if not cleaned:
             raise ValueError("Complaint must not be blank")
+        if len(cleaned) < 3:
+            raise ValueError("Complaint must contain at least 3 characters")
         return cleaned
 
     def to_json_dict(self) -> dict:

@@ -59,6 +59,15 @@ def test_complaint_result_rejects_unknown_priority():
         )
 
 
+def test_complaint_result_rejects_short_complaint_after_trimming():
+    with pytest.raises(ValidationError, match="at least 3 characters"):
+        ComplaintResult(
+            complaint="  x  ",
+            category="Unknown",
+            priority="Low",
+        )
+
+
 def test_complaint_json_has_required_keys():
     result = ComplaintResult(
         complaint="Conveyor belt is making noise",
