@@ -1,0 +1,50 @@
+venv/
+.venv/
+env/
+.env
+task-1-maintenance-agent/.env
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.db-journal
+*.db
+*.log
+logs/*.json
+vector_db/
+*.pkl
+dist/
+build/
+*.egg-info/
+
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Databases and vector stores
+*.db
+*.sqlite
+*.sqlite3
+**/vector_db/
+**/chroma/
+
+# Python generated files
+**/__pycache__/
+**/.pytest_cache/
+
+# Runtime files
+**/logs/
+*.log
+**/*pids*.json
+
+# Local environments
+**/venv/
+**/.venv/

@@ -1,0 +1,5 @@
+Motor wiring is damaged and smoke is coming from the control panel.
+The conveyor belt is making noise and is moving slowly.
+The temperature sensor is not displaying readings.
+Machine has stopped without warning.
+The paint on the outer machine guard is scratched.

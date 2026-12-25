@@ -1,0 +1,32 @@
+[
+  {
+    "complaint": "Motor wiring is damaged and smoke is coming from the control panel.",
+    "category": "Electrical",
+    "priority": "High",
+    "created_at": "2026-12-24T09:00:00+00:00"
+  },
+  {
+    "complaint": "The conveyor belt is making noise and is moving slowly.",
+    "category": "Mechanical",
+    "priority": "Medium",
+    "created_at": "2026-12-24T09:01:00+00:00"
+  },
+  {
+    "complaint": "The temperature sensor is not displaying readings.",
+    "category": "Sensor",
+    "priority": "Medium",
+    "created_at": "2026-12-24T09:02:00+00:00"
+  },
+  {
+    "complaint": "Machine has stopped without warning.",
+    "category": "Unknown",
+    "priority": "High",
+    "created_at": "2026-12-24T09:03:00+00:00"
+  },
+  {
+    "complaint": "The paint on the outer machine guard is scratched.",
+    "category": "Unknown",
+    "priority": "Low",
+    "created_at": "2026-12-24T09:04:00+00:00"
+  }
+]
